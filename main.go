@@ -1,3 +1,6 @@
+// Package main implements a command-line tool for creating timestamped ZIP archives of directories.
+// The tool recursively archives all regular files from a source directory into a ZIP file
+// with a filename format of YYYY-MM-DD_UNIXMILLIS.zip in the specified output directory.
 package main
 
 import (
@@ -10,6 +13,12 @@ import (
 	"time"
 )
 
+// main is the entry point for the stashd archival tool.
+// It accepts an optional --verbose flag followed by two required arguments:
+// a source directory path to archive and an output directory path for the ZIP file.
+// The program creates a ZIP archive containing all regular files from the source directory,
+// excluding directories and symbolic links. The archive filename includes the current
+// UTC date and Unix millisecond timestamp.
 func main() {
 	verbose := false
 	var sourceDir string
